@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPoint Merchant Dashboard - Evolution Hub</title>
+    <meta name="description" content="Trung tâm điều hướng & khám phá các phiên bản giao diện thiết kế của hệ thống PayPoint Merchant Dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS variables for theme customization */
+        :root {
+            --bg-color: #090d16;
+            --bg-grid: rgba(255, 255, 255, 0.03);
+            --card-bg: rgba(18, 25, 41, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #6366f1;
+            --accent-secondary: #a855f7;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --badge-bg: rgba(255, 255, 255, 0.06);
+            --header-gradient: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #06b6d4 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --tag-all: #6366f1;
+            --tag-cosmic: #c084fc;
+            --tag-retro: #f43f5e;
+            --tag-aurora: #2dd4bf;
+            --tag-minimalist: #94a3b8;
+            --tag-fintech: #3b82f6;
+            --tag-motion: #ec4899;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --bg-grid: rgba(0, 0, 0, 0.02);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-primary: #4f46e5;
+            --accent-secondary: #7c3aed;
+            --accent-glow: rgba(79, 70, 229, 0.1);
+            --badge-bg: rgba(0, 0, 0, 0.04);
+            --header-gradient: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #0891b2 100%);
+        }
+
+        /* Base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        /* Ambient background blobs & grid */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .ambient-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .blob {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 {
+            background: var(--accent-primary);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            background: var(--accent-secondary);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            background: #06b6d4;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, -5%) scale(0.95); }
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header UI */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .brand-section h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .controls-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 10px 16px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(8px);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .theme-toggle-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Dashboard Overview Stats */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            backdrop-filter: blur(12px);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 6px;
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Filter and Search Bar Section */
+        .filter-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-input-wrapper svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 99px;
+            padding: 12px 16px 12px 48px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        [data-theme="light"] .search-input {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .sort-select {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            border-radius: 99px;
+            padding: 12px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        [data-theme="light"] .sort-select {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .sort-select:focus, .sort-select:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-right: 8px;
+        }
+
+        .tag-btn {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tag-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        .tag-btn.active {
+            background: var(--active-tag-color, var(--accent-primary));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Versions Grid */
+        .versions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        /* Individual Card Design */
+        .version-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(12px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        border-color 0.3s, 
+                        box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        /* Mouse tracking light spot inside card (interactive effect) */
+        .version-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), var(--glow-color, rgba(255, 255, 255, 0.08)), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .version-card:hover::before {
+            opacity: 1;
+        }
+
+        .version-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: var(--theme-color, var(--accent-primary));
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3), 
+                        0 0 25px var(--glow-color, var(--accent-glow));
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .version-badge {
+            background: var(--theme-color, var(--accent-primary));
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 99px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px var(--glow-color, var(--accent-glow));
+        }
+
+        .version-era {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--badge-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .card-body {
+            flex: 1;
+            margin-bottom: 24px;
+            z-index: 2;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Features tags list in card */
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .feature-pill {
+            font-size: 0.75rem;
+            background: var(--badge-bg);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 99px;
+            border: 1px solid var(--card-border);
+            font-weight: 500;
+        }
+
+        /* Actions at bottom of card */
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--theme-color, var(--accent-primary));
+            color: #ffffff;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 12px var(--glow-color, var(--accent-glow));
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--badge-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-secondary);
+        }
+
+        [data-theme="light"] .btn-secondary:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Modal Panel for Details */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 7, 12, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            background: #0d1321;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            width: 90%;
+            max-width: 760px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8),
+                        0 0 50px rgba(99, 102, 241, 0.1);
+        }
+
+        [data-theme="light"] .modal-container {
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title-wrapper h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .modal-title-wrapper p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .modal-close-btn {
+            background: var(--badge-bg);
+            border: none;
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            background: var(--text-secondary);
+            color: var(--bg-color);
+        }
+
+        .modal-content {
+            padding: 32px;
+            overflow-y: auto;
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+        }
+
+        /* Styled Markdown elements in modal */
+        .markdown-body h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: var(--accent-primary);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 8px;
+        }
+
+        .markdown-body h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .markdown-body h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        .markdown-body p {
+            margin-bottom: 16px;
+        }
+
+        .markdown-body ul, .markdown-body ol {
+            margin-bottom: 16px;
+            padding-left: 20px;
+        }
+
+        .markdown-body li {
+            margin-bottom: 6px;
+        }
+
+        .markdown-body code {
+            font-family: monospace;
+            background: var(--badge-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .markdown-body pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+
+        [data-theme="light"] .markdown-body pre {
+            background: #f1f5f9;
+        }
+
+        .markdown-body pre code {
+            border: none;
+            padding: 0;
+            background: transparent;
+            font-size: 0.85rem;
+        }
+
+        .modal-footer {
+            padding: 20px 32px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Footer credits */
+        footer {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive adaptations */
+        @media (max-width: 900px) {
+            .stats-strip {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+            .controls-top {
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .brand-section h1 {
+                font-size: 2.2rem;
+            }
+            .filter-section {
+                padding: 16px;
+            }
+            .search-row {
+                flex-direction: column;
+            }
+            .sort-select {
+                width: 100%;
+            }
+            .version-card {
+                padding: 20px;
+            }
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient moving backdrop -->
+    <div class="ambient-bg">
+        <div class="ambient-grid"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand-section">
+                <h1>PayPoint Evolution Hub</h1>
+                <p>Hệ thống lưu trữ & điều hướng các phiên bản thiết kế của Merchant Dashboard</p>
+            </div>
+            <div class="controls-top">
+                <button class="theme-toggle-btn" id="theme-toggle">
+                    <svg viewBox="0 0 24 24" id="theme-icon-sun" style="display: none;">
+                        <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" id="theme-icon-moon">
+                        <path d="M12.3 22c-5.4 0-9.8-4.4-9.8-9.8 0-5.4 4.4-9.8 9.8-9.8.6 0 1.2.1 1.8.2.4.1.7-.2.6-.6-.7-2.2.4-4.7 2.6-5.4.4-.1.7.3.5.7-1.1 2.3-.5 5 1.5 6.6.3.2.3.7 0 .9-2.9 2-4 5.9-2.4 9.1.2.4-.1.8-.5.7-1.4-.4-2.8-.5-4.1-.5z"/>
+                    </svg>
+                    <span id="theme-text">Tối</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="stats-strip">
+            <div class="stat-card">
+                <span class="stat-value">10</span>
+                <span class="stat-label">Tổng số giao diện</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">4 Eras</span>
+                <span class="stat-label">Phong cách thiết kế</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">V9.0</span>
+                <span class="stat-label">Bản cập nhật cuối (v1.10)</span>
+            </div>
+        </div>
+
+        <!-- Filter / Search bar -->
+        <div class="filter-section">
+            <div class="search-row">
+                <div class="search-input-wrapper">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input type="text" class="search-input" id="search-input" placeholder="Tìm kiếm phiên bản, tính năng, hoặc giao diện...">
+                </div>
+                <select class="sort-select" id="sort-select">
+                    <option value="latest">Mới nhất trước</option>
+                    <option value="oldest">Cũ nhất trước</option>
+                </select>
+            </div>
+            
+            <div class="filter-tags">
+                <span class="filter-title">Bộ lọc Era:</span>
+                <button class="tag-btn active" data-filter="all">Tất cả</button>
+                <button class="tag-btn" data-filter="Fintech" style="--active-tag-color: var(--tag-fintech)">Fintech SaaS</button>
+                <button class="tag-btn" data-filter="Cosmic" style="--active-tag-color: var(--tag-cosmic)">Cosmic Center</button>
+                <button class="tag-btn" data-filter="Aurora" style="--active-tag-color: var(--tag-aurora)">Aurora Prism</button>
+                <button class="tag-btn" data-filter="Retro" style="--active-tag-color: var(--tag-retro)">Retro-Tactile</button>
+                <button class="tag-btn" data-filter="Minimalist" style="--active-tag-color: var(--tag-minimalist)">Data Clarity</button>
+            </div>
+        </div>
+
+        <!-- Versions Grid -->
+        <div class="versions-grid" id="versions-grid">
+            <!-- Dynamic items loaded here -->
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 PayPoint System. Thiết kế & Phát triển với công nghệ Web tối tân.</p>
+        </footer>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title-wrapper">
+                    <h2 id="modal-title">PayPoint Version Explorer</h2>
+                    <p id="modal-subtitle">Chi tiết phiên bản & Lịch sử cập nhật</p>
+                </div>
+                <button class="modal-close-btn" id="modal-close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-content markdown-body" id="modal-body">
+                <!-- Loaded README content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-close-footer">Đóng</button>
+                <a href="#" class="btn btn-primary" id="modal-launch-btn" target="_blank">Khởi chạy phiên bản</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Version data structure containing metadata for the 10 versions
+        const versions = [
+            {
+                id: "v1.10",
+                folderName: "mc-dashboard-v1.10",
+                versionLabel: "v1.10",
+                editionTitle: "Executive Motion Data Edition",
+                shortDesc: "Bản nâng cấp mạnh mẽ về hệ thống chuyển động, điều hướng ngang tinh gọn, và trải nghiệm tương tác số liệu chuyên nghiệp tối cao.",
+                era: "Fintech",
+                accentColor: "#6366f1",
+                glowColor: "rgba(99, 102, 241, 0.25)",
+                tags: ["Fintech", "Motion UX", "LocalStorage", "SVG Charts"],
+                features: ["Executive Motion System", "Interactive SVGs", "Ripple feedback", "Theme Persistence"],
+                readmeFallback: `# PayPoint V9 — Executive Motion Data Edition\\n\\nThis version keeps the V8 basic/professional data direction and upgrades the UX/UI layer with a stronger motion system, refined horizontal navigation, animated KPI reveal, interactive chart drawing, table hover affordance, ripple feedback, improved focus states, dark/light persistence, and responsive polish.\\n\\n## Upgraded Features\\n- **Executive Motion System**: Smooth transitions, card loading sequences, and hover feedbacks.\\n- **Data-First Readability**: Enhanced KPI metrics and status coloring.\\n- **Interactive Charts**: Lightweight, drawing-on-load charts with custom Tooltips.\\n- **Perfect Responsiveness**: Handheld and large executive screens optimized.`
+            },
+            {
+                id: "v1.9",
+                folderName: "mc-dashboard-v1.9",
+                versionLabel: "v1.9",
+                editionTitle: "Basic Data Clarity Edition",
+                shortDesc: "Quay trở lại giao diện nguyên bản, chú trọng tính minh bạch, hiển thị số liệu to rõ và cấu trúc menu ngang truyền thống, giảm thiểu độ nhiễu thị giác.",
+                era: "Minimalist",
+                accentColor: "#3b82f6",
+                glowColor: "rgba(59, 130, 246, 0.25)",
+                tags: ["Minimalist", "Data Clarity", "LocalStorage", "SVG Charts"],
+                features: ["Horizontal Navigation", "Mono Columns", "Sticky Table Headers", "Status Badges"],
+                readmeFallback: `# PayPoint V8 Basic Data Clarity\\n\\nA static HTML/CSS/JS edition that moves away from colorful experimental UI and returns to a calm, basic, professional data dashboard.\\n\\n## Direction\\n- **Top Horizontal Navigation Menu**\\n- **Data-first presentation**: stronger KPI numbers, mono numeric columns, clearer table spacing, sticky headers, status badges.\\n- **SVG Charts**: Quick rendering custom lines.`
+            },
+            {
+                id: "v1.8",
+                folderName: "mc-dashboard-v1.8",
+                versionLabel: "v1.8",
+                editionTitle: "Aurora Prism OS Experience",
+                shortDesc: "Thiết kế đầy chất nghệ thuật và trực quan với hệ màu đa sắc Aurora Prism, thanh điều hướng trái dọc, và hiệu ứng ánh sáng đổi màu mượt mà.",
+                era: "Aurora",
+                accentColor: "#a855f7",
+                glowColor: "rgba(168, 85, 247, 0.25)",
+                tags: ["Aurora", "Motion UX", "LocalStorage", "Tactile"],
+                features: ["Left Rail Navigation", "Aurora Morphing Glow", "Mobile Command Bar", "Card Reveal Motion"],
+                readmeFallback: `# PayPoint Aurora V7 Experience\\n\\nA new static HTML/CSS/JS design edition that replaces the previous cosmic command look with **Aurora Prism OS**: colorful, tactile, editorial, warm, premium, and highly animated.\\n\\n## Highlights\\n- **New Left Rail Menu** & mobile navigation bar\\n- **Aurora Prism colors**: cyan, violet, pink, gold, coral, lime\\n- **Morphing Glow Background**: organic particle movement\\n- **Tactile states**: highly satisfying clicks and transitions`
+            },
+            {
+                id: "v1.7",
+                folderName: "mc-dashboard-v1.7",
+                versionLabel: "v1.7",
+                editionTitle: "Cosmos Command V6 Center",
+                shortDesc: "Trải nghiệm không gian viễn tưởng tuyệt đẹp. Nền vũ trụ động với tinh vân phát sáng, hiệu ứng scanlines cùng bảng điều khiển hiện đại, ma mị.",
+                era: "Cosmic",
+                accentColor: "#06b6d4",
+                glowColor: "rgba(6, 182, 212, 0.25)",
+                tags: ["Cosmic", "Cyberpunk", "LocalStorage", "Canvas"],
+                features: ["Nebula Background", "Starfield Canvas", "Orbital Glow FX", "Scanline Overlays"],
+                readmeFallback: `# PayPoint Cosmos Command V6\\n\\nA professional cosmic-grade static HTML/CSS/JS redesign representing a premium space console center.\\n\\n## Major Improvements\\n- **Interactive Canvas background** representing space stars\\n- **Neon accents & glowing borders** simulating physical hardware display\\n- **Cosmic-grade micro-interactions** and reveal effects`
+            },
+            {
+                id: "v1.6",
+                folderName: "mc-dashboard-v1.6",
+                versionLabel: "v1.6",
+                editionTitle: "Nexus Console Rebuild",
+                shortDesc: "Được thiết kế lại từ đầu về mặt giao diện và kết cấu thẻ thông tin, cải thiện luồng thao tác bộ lọc và phân chia dữ liệu tối ưu.",
+                era: "Fintech",
+                accentColor: "#ec4899",
+                glowColor: "rgba(236, 72, 153, 0.25)",
+                tags: ["Fintech", "UX Rebuilt", "Cards Layout"],
+                features: ["Layout system rebuild", "Refined card composition", "Optimized filter alignment", "Static JSON-like data"],
+                readmeFallback: `# PayPoint Nexus Console Rebuild\\n\\nA full static HTML/CSS/JS UX/UI rebuild. Content, functions and page structure are preserved, but the visual language, navigation, layout system, cards, tables, filters and page composition were rebuilt from scratch.`
+            },
+            {
+                id: "v1.5",
+                folderName: "mc-dashboard-v1.5",
+                versionLabel: "v1.5",
+                editionTitle: "Flip7 Design Retro Edition",
+                shortDesc: "Lấy cảm hứng từ xu hướng Retro-playful tân tiến. Sử dụng hệ màu Teal, Coral & Gold phối hợp với thẻ viền đứt, nút dạng viên thuốc và nền kem hoài cổ.",
+                era: "Retro",
+                accentColor: "#14b8a6",
+                glowColor: "rgba(20, 184, 166, 0.25)",
+                tags: ["Retro", "Tactile", "LocalStorage", "Sidebar Menu"],
+                features: ["Teal/Coral/Gold Palette", "Cream surface touch", "Dashed section borders", "Glow colorful shadows"],
+                readmeFallback: `# PayPoint Flip7 Design Edition\\n\\nStatic HTML dashboard source rebuilt to follow DESIGN-Flip7.md guidelines.\\n\\n## Retro Theme Elements\\n- **Playful palette**: Teal / Coral / Gold\\n- **Tactile cards**: cream-colored surfaces, rounded corners, drop glows\\n- **Dashed borders**: section separations and accents`
+            },
+            {
+                id: "v1.4",
+                folderName: "mc-dashboard-v1.4",
+                versionLabel: "v1.4",
+                editionTitle: "Global Experience V5 Dashboard",
+                shortDesc: "Phiên bản thiết kế theo phong cách trang biên tập SaaS chuyên nghiệp, tích hợp thanh điều lệnh Command Palette mở nhanh bằng tổ hợp ⌘K.",
+                era: "Fintech",
+                accentColor: "#f59e0b",
+                glowColor: "rgba(245, 158, 11, 0.25)",
+                tags: ["Fintech", "Command Palette", "LocalStorage", "Sidebar Menu"],
+                features: ["Command Palette (⌘K)", "Editorial Typography", "Collapsible Menu Tree", "Filter panel expansion"],
+                readmeFallback: `# PayPoint Global Experience V5\\n\\nBig UI update for the PayPoint dashboard source.\\n\\n## Key Features\\n- **Command palette** via ⌘K / Ctrl K\\n- **Fresh editorial SaaS interface**\\n- **Persisted dark/light states** using localStorage\\n- **Collapsible sidebar menu tree**`
+            },
+            {
+                id: "v1.3",
+                folderName: "mc-dashboard-v1.3",
+                versionLabel: "v1.3",
+                editionTitle: "Pro Menu & Rich Color System",
+                shortDesc: "Cải tiến thanh menu bên (sidebar) với cơ chế đóng/mở mượt mà, phân loại nhóm chức năng đa cấp cho các trang nghiệp vụ fintech phức tạp.",
+                era: "Fintech",
+                accentColor: "#8b5cf6",
+                glowColor: "rgba(139, 92, 246, 0.25)",
+                tags: ["Fintech", "Sidebar Menu", "Multi-level Menu"],
+                features: ["Pro collapse/expand", "Nested tree structure", "Refined brand color system", "Side-by-side secondary actions"],
+                readmeFallback: `# PayPoint International UI V4 — Pro Menu & Color System\\n\\nStatic HTML/CSS/JS source for all pages.\\n\\n## Version Highlights\\n- **Professional menu collapse/expand**\\n- **Expandable navigation tree groups**: Payin, Payout, Account, Integration\\n- **Polished accent colors** aligned with fintech tones`
+            },
+            {
+                id: "v1.2",
+                folderName: "mc-dashboard-v1.2",
+                versionLabel: "v1.2",
+                editionTitle: "International UI Big Redesign",
+                shortDesc: "Cột mốc đổi mới giao diện thành Trung tâm Kiểm soát Tài chính Quốc tế (International Fintech Command Center), đổi mới bộ lọc thông minh.",
+                era: "Fintech",
+                accentColor: "#10b981",
+                glowColor: "rgba(16, 185, 129, 0.25)",
+                tags: ["Fintech", "Redesign", "LocalStorage", "Filters UX"],
+                features: ["Global Dark/Light toggle", "Smart Filter panel expansion", "Fintech interface language", "Wide resolution layout fixes"],
+                readmeFallback: `# PayPoint International UI Big Update\\n\\nStatic HTML/CSS/JS source for all pages. Introducing a grand visual paradigm update.\\n\\n## Details\\n- **International Fintech styling**\\n- **Theme switching global engine**\\n- **On-demand expanding filter boards**`
+            },
+            {
+                id: "v1.1",
+                folderName: "mc-dashboard-v1.1",
+                versionLabel: "v1.1",
+                editionTitle: "Premium HTML Dashboard V2",
+                shortDesc: "Phiên bản cơ sở nâng cấp đầu tiên của dự án. Khắc phục lỗi hiển thị bảng rộng, bổ sung giao diện Sáng/Tối cơ bản và tinh chỉnh di động.",
+                era: "Fintech",
+                accentColor: "#6b7280",
+                glowColor: "rgba(107, 114, 128, 0.25)",
+                tags: ["Fintech", "Classic", "Responsive Tables", "Theme Toggle"],
+                features: ["Basic Light/Dark Mode", "Overflow table fixes", "Mobile responsiveness filters", "LocalStorage config"],
+                readmeFallback: `# PayPoint Premium HTML Dashboard\\n\\nPhiên bản HTML/CSS/JS nâng cấp giao diện cho merchant dashboard.\\n\\n## Cập nhật v2\\n- Bổ sung nút bật/tắt Dark mode / Light mode trên tất cả page.\\n- Lưu theme bằng localStorage.\\n- Fix lỗi tràn bảng ở các page có nhiều cột như Payin, Payout, Receiver Management.\\n- Fix responsive cho form filter, tab, topbar và Account Information.`
+            }
+        ];
+
+        // System state
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let sortOrder = 'latest';
+
+        // DOM elements
+        const grid = document.getElementById('versions-grid');
+        const searchInput = document.getElementById('search-input');
+        const sortSelect = document.getElementById('sort-select');
+        const tagButtons = document.querySelectorAll('.tag-btn');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeText = document.getElementById('theme-text');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        
+        // Modal elements
+        const modal = document.getElementById('details-modal');
+        const modalClose = document.getElementById('modal-close');
+        const modalCloseFooter = document.getElementById('modal-close-footer');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalBody = document.getElementById('modal-body');
+        const modalLaunchBtn = document.getElementById('modal-launch-btn');
+
+        // Theme management
+        function initTheme() {
+            const savedTheme = localStorage.getItem('hub-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeUI(savedTheme);
+        }
+
+        function updateThemeUI(theme) {
+            if (theme === 'light') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+                themeText.textContent = 'Sáng';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+                themeText.textContent = 'Tối';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('hub-theme', newTheme);
+            updateThemeUI(newTheme);
+        });
+
+        // Simple Markdown to HTML parser
+        function parseMarkdown(md) {
+            if (!md) return '';
+            // Escape HTML slightly but preserve simple tags
+            let html = md
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+            
+            // Unescape line breaks from data string
+            html = html.replace(/\\n/g, '\n');
+            
+            // Headers
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            // Fallback for header regex
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            
+            // Re-run for double check
+            html = html.replace(/<h1><h1>/g, '<h1>').replace(/<\/h1><\/h1>/g, '</h1>');
+            html = html.replace(/<h2>/g, '<h2>').replace(/<\/h2>/g, '</h2>');
+            
+            // Bold (**text**)
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Inline code (\`code\`)
+            html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+            
+            // Lists
+            html = html.replace(/^\s*[-*]\s*(.*$)/gim, '<li>$1</li>');
+            
+            // Format line breaks and wrap list tags
+            const lines = html.split('\n');
+            let inList = false;
+            let finalHtml = [];
+            
+            for (let line of lines) {
+                if (line.trim().startsWith('<li>')) {
+                    if (!inList) {
+                        finalHtml.push('<ul>');
+                        inList = true;
+                    }
+                    finalHtml.push(line);
+                } else {
+                    if (inList) {
+                        finalHtml.push('</ul>');
+                        inList = false;
+                    }
+                    if (line.trim() && !line.trim().startsWith('<h') && !line.trim().startsWith('<p') && !line.trim().startsWith('<ul>') && !line.trim().startsWith('</')) {
+                        finalHtml.push(`<p>${line}</p>`);
+                    } else {
+                        finalHtml.push(line);
+                    }
+                }
+            }
+            if (inList) {
+                finalHtml.push('</ul>');
+            }
+            
+            return finalHtml.join('\n');
+        }
+
+        // Render Version Cards
+        function renderCards() {
+            // Filter
+            let filtered = versions.filter(v => {
+                const matchesSearch = v.editionTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      v.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      v.versionLabel.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      v.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+                
+                const matchesEra = currentFilter === 'all' || v.era.toLowerCase() === currentFilter.toLowerCase();
+                
+                return matchesSearch && matchesEra;
+            });
+
+            // Sort
+            filtered.sort((a, b) => {
+                // Extracts numbers from version label e.g., v1.10 -> 1.10, v1.9 -> 1.09
+                const parseVerNum = label => {
+                    const parts = label.replace('v', '').split('.');
+                    return parseFloat(parts[0]) + parseFloat(parts[1] || 0) / 100;
+                };
+                
+                const verA = parseVerNum(a.versionLabel);
+                const verB = parseVerNum(b.versionLabel);
+                
+                return sortOrder === 'latest' ? verB - verA : verA - verB;
+            });
+
+            // Render
+            grid.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-secondary);">
+                        <svg viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: currentColor; opacity: 0.5; margin-bottom: 16px;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--text-primary); margin-bottom: 8px;">Không tìm thấy phiên bản phù hợp</h3>
+                        <p style="font-size: 0.9rem;">Thử thay đổi bộ lọc hoặc tìm kiếm cụm từ khác.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'version-card';
+                card.style.setProperty('--theme-color', v.accentColor);
+                card.style.setProperty('--glow-color', v.glowColor);
+                
+                const featuresHtml = v.features.map(f => `<span class="feature-pill">${f}</span>`).join('');
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="version-badge">${v.versionLabel}</span>
+                        <span class="version-era">${v.era} Era</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${v.editionTitle}</h3>
+                        <p class="card-desc">${v.shortDesc}</p>
+                        <div class="card-features">
+                            ${featuresHtml}
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary btn-detail" data-id="${v.id}">Chi tiết</button>
+                        <a href="./${v.folderName}/index.html" class="btn btn-primary" target="_blank">Khởi chạy</a>
+                    </div>
+                `;
+                
+                // Track mouse position on card for dynamic light spot
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+                
+                // Click on card body opens details modal
+                card.addEventListener('click', (e) => {
+                    // Check if clicked element was a button or link
+                    if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON' && !e.target.closest('a') && !e.target.closest('button')) {
+                        openModal(v);
+                    }
+                });
+
+                // Set click action for detail button
+                card.querySelector('.btn-detail').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModal(v);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal functions
+        function openModal(v) {
+            modalTitle.textContent = `PayPoint ${v.versionLabel.toUpperCase()} — ${v.era} Era`;
+            modalSubtitle.textContent = v.editionTitle;
+            modalLaunchBtn.href = `./${v.folderName}/index.html`;
+            
+            // Set loader state
+            modalBody.innerHTML = '<div style="text-align:center; padding:40px; color: var(--text-secondary)">Đang tải tài liệu README...</div>';
+            modal.classList.add('active');
+
+            // Attempt to fetch actual README.md dynamically
+            fetch(`./${v.folderName}/README.md`)
+                .then(response => {
+                    if (!response.ok) throw new Error('File not found');
+                    return response.text();
+                })
+                .then(text => {
+                    // Clean text and parse
+                    modalBody.innerHTML = `<div class="markdown-body">${parseMarkdown(text)}</div>`;
+                })
+                .catch(err => {
+                    // Fallback to static text
+                    console.log('Fetching README.md failed (expected on local file://), using fallback.');
+                    const parsed = parseMarkdown(v.readmeFallback);
+                    modalBody.innerHTML = `<div class="markdown-body">${parsed}</div>`;
+                });
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalCloseFooter.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Search & Filter listeners
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderCards();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            sortOrder = e.target.value;
+            renderCards();
+        });
+
+        tagButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tagButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                currentFilter = btn.dataset.filter;
+                renderCards();
+            });
+        });
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderCards();
+        });
+    </script>
+</body>
+</html>
